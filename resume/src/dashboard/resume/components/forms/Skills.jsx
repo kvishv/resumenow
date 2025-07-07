@@ -6,7 +6,7 @@ import '@smastrom/react-rating/style.css'
 import { Button } from '@/components/ui/button'
 import { LoaderCircle } from 'lucide-react'
 import { ResumeInfoContext } from '@/context/ResumeInfoContext'
-import GlobalApi from './../../../../../service/GlobalApi'
+import GlobalApi from "../../../../service/GlobalApi"
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 function Skills() {
@@ -20,9 +20,19 @@ function Skills() {
     const [loading,setLoading]=useState(false);
     const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext);
    
-    useEffect(()=>{
-        resumeInfo&&setSkillsList(resumeInfo?.skills)
-      },[])
+    useEffect(() => {
+        if (Array.isArray(resumeInfo?.skills) && resumeInfo.skills.length > 0) {
+            setSkillsList(resumeInfo.skills);
+        } else {
+            setSkillsList([
+                {
+                    name: '',
+                    rating: 0
+                }
+            ]);
+        }
+        // eslint-disable-next-line
+    }, []); // Only run on mount
    
     const handleChange=(index,name,value)=>{
         const newEntries=skillsList.slice();
@@ -61,12 +71,19 @@ function Skills() {
         })
     }
 
-    useEffect(()=>{
-        setResumeInfo({
-            ...resumeInfo,
-            skills:skillsList
-        })
-    },[skillsList])
+    useEffect(() => {
+        if (
+            Array.isArray(skillsList) &&
+            Array.isArray(resumeInfo?.skills) &&
+            skillsList.length > 0 &&
+            JSON.stringify(resumeInfo.skills) !== JSON.stringify(skillsList)
+        ) {
+            setResumeInfo(prev => ({
+                ...prev,
+                skills: skillsList
+            }));
+        }
+    }, [skillsList]);
   return (
     <div className='p-5 shadow-lg rounded-lg border-t-primary border-t-4 mt-10'>
     <h2 className='font-bold text-lg'>Skills</h2>
@@ -74,7 +91,7 @@ function Skills() {
 
     <div>
         {skillsList.map((item,index)=>(
-            <div className='flex justify-between mb-2 border rounded-lg p-3 '>
+            <div className='flex justify-between mb-2 border rounded-lg p-3 ' key={index + '-' + (item.name || '')}>
                 <div>
                     <label className='text-xs'>Name</label>
                     <Input className="w-full"

@@ -4,7 +4,7 @@ import { ResumeInfoContext } from '@/context/ResumeInfoContext'
 import { LoaderCircle } from 'lucide-react';
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom';
-import GlobalApi from './../../../../../service/GlobalApi';
+import GlobalApi from "../../../../service/GlobalApi";
 import { toast } from 'sonner';
 
 function PersonalDetail({enabledNext}) {
@@ -12,7 +12,7 @@ function PersonalDetail({enabledNext}) {
     const params=useParams();
     const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext)
 
-    const [formData,setFormData]=useState();
+    const [formData, setFormData] = useState({});
     const [loading,setLoading]=useState(false);
     useEffect(()=>{
         console.log("---",resumeInfo)

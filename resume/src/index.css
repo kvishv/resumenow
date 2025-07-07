@@ -5,10 +5,12 @@
 
 @media print{
   #no-print{
-    display: none;
+    display: none !important;
   }
 #print-area{
-  display: block;
+  margin: 0;
+  padding: 20px;
+  width: 100%;
 }}
 
 
@@ -133,5 +135,36 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Print styles */
+@media print {
+  /* Remove any background colors and shadows for better printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    background-color: white !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure text colors and borders are preserved */
+  [style*="color"] {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Set page margins */
+  @page {
+    margin: 0.5cm;
+  }
+
+  /* Force background colors and images to print */
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 }

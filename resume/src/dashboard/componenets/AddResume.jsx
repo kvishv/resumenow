@@ -11,7 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { v4 as uuidv4 } from 'uuid';
-import GlobalApi from './../../../service/GlobalApi';
+import GlobalApi from "../../service/GlobalApi";
 import { useUser } from '@clerk/clerk-react'
 import { useNavigate } from 'react-router-dom'
   
@@ -28,26 +28,19 @@ function AddResume() {
     
       const uuid=uuidv4();
       const data={
-        data:{
-          title:resumeTitle,
-          resumeid:uuid,
-          userEmail:user?.primaryEmailAddress?.emailAddress,
-          userName:user?.fullName
-
-        }
-
-
-      }  
+        title:resumeTitle,
+        resumeid:uuid,
+        userEmail:user?.primaryEmailAddress?.emailAddress,
+        userName:user?.fullName
+      }
 
       GlobalApi.CreateNewResume(data).then(resp=>{
-        console.log(resp.data.data.documentId)
-        console.log(resp);
-        if(resp){
+        if(resp && resp.data && resp.data.resumeid){
           setLoading(false);
-          navigation('/dashboard/resume/'+resp.data.data.documentId+'/edit')
-
+          navigation('/dashboard/resume/'+resp.data.resumeid+'/edit')
+        } else {
+          setLoading(false);
         }
-
       },(error)=>{
         setLoading(false);
       })

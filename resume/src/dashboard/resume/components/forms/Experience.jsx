@@ -4,7 +4,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import RichTextEditor from '../RichTextEditor'
 import { ResumeInfoContext } from '@/context/ResumeInfoContext'
 import { useParams } from 'react-router-dom'
-import GlobalApi from './../../../../../service/GlobalApi'
+import GlobalApi from "../../../../service/GlobalApi"
 import { toast } from 'sonner'
 import { LoaderCircle } from 'lucide-react'
 
@@ -24,10 +24,14 @@ function Experience() {
     const params=useParams();
     const [loading,setLoading]=useState(false);
 
-    useEffect(()=>{
-        resumeInfo?.Experience.length>0&&setExperinceList(resumeInfo?.Experience)
-        
-    },[])
+    useEffect(() => {
+        if (Array.isArray(resumeInfo?.Experience) && resumeInfo.Experience.length > 0) {
+            setExperinceList(resumeInfo.Experience);
+        } else {
+            setExperinceList([]);
+        }
+        // eslint-disable-next-line
+    }, []); // Only run on mount
 
     const handleChange=(index,event)=>{
         const newEntries=experinceList.slice();
@@ -61,13 +65,15 @@ function Experience() {
         setExperinceList(newEntries);
     }
 
-    useEffect(()=>{
-        setResumeInfo({
-            ...resumeInfo,
-            Experience:experinceList
-        });
-     
-    },[experinceList]);
+    useEffect(() => {
+        if (JSON.stringify(resumeInfo?.Experience) !== JSON.stringify(experinceList)) {
+            setResumeInfo({
+                ...resumeInfo,
+                Experience: experinceList
+            });
+        }
+        // eslint-disable-next-line
+    }, [experinceList]);
 
 
     const onSave=()=>{

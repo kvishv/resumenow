@@ -5,7 +5,7 @@ import { ResumeInfoContext } from '@/context/ResumeInfoContext'
 import { LoaderCircle } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import GlobalApi from './../../../../../service/GlobalApi'
+import GlobalApi from "../../../../service/GlobalApi"
 import { toast } from 'sonner'
 
 function Education() {
@@ -24,9 +24,23 @@ function Education() {
     }
   ])
 
-  useEffect(()=>{
-    resumeInfo&&setEducationalList(resumeInfo?.education)
-  },[])
+  useEffect(() => {
+    if (Array.isArray(resumeInfo?.education) && resumeInfo.education.length > 0) {
+      setEducationalList(resumeInfo.education);
+    } else {
+      setEducationalList([
+        {
+          universityName: '',
+          degree: '',
+          major: '',
+          startDate: '',
+          endDate: '',
+          description: ''
+        }
+      ]);
+    }
+  }, [resumeInfo]);
+
   const handleChange=(event,index)=>{
     const newEntries=educationalList.slice();
     const {name,value}=event.target;
@@ -69,12 +83,20 @@ function Education() {
 
   }
 
-  useEffect(()=>{
-    setResumeInfo({
-      ...resumeInfo,
-      education:educationalList
-    })
-  },[educationalList])
+  useEffect(() => {
+    if (
+      Array.isArray(educationalList) &&
+      Array.isArray(resumeInfo?.education) &&
+      educationalList.length > 0 &&
+      JSON.stringify(resumeInfo.education) !== JSON.stringify(educationalList)
+    ) {
+      setResumeInfo(prev => ({
+        ...prev,
+        education: educationalList
+      }));
+    }
+  }, [educationalList]);
+
   return (
     <div className='p-5 shadow-lg rounded-lg border-t-primary border-t-4 mt-10'>
     <h2 className='font-bold text-lg'>Education</h2>
@@ -82,7 +104,7 @@ function Education() {
 
     <div>
       {educationalList.map((item,index)=>(
-        <div>
+        <div key={index + '-' + (item.universityName || '')}>
           <div className='grid grid-cols-2 gap-3 border p-3 my-5 rounded-lg'>
             <div className='col-span-2'>
               <label>University Name</label>

@@ -3,7 +3,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { ResumeInfoContext } from '@/context/ResumeInfoContext'
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom';
-import GlobalApi from './../../../../../service/GlobalApi';
+import GlobalApi from "../../../../service/GlobalApi";
 import { Brain, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { AIChatSession } from './../../../../../service/AIModal';
@@ -11,10 +11,10 @@ import { AIChatSession } from './../../../../../service/AIModal';
 const prompt="Job Title: {jobTitle} , Depends on job title give me list of  summery for 3 experience level, Mid Level and Freasher level in 3 -4 lines in array format, With summery and experience_level Field in JSON Format"
 function Summery({enabledNext}) {
     const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext);
-    const [summery,setSummery]=useState();
+    const [summery, setSummery] = useState(resumeInfo?.summery || '');
     const [loading,setLoading]=useState(false);
     const params=useParams();
-    const [aiGeneratedSummeryList,setAiGenerateSummeryList]=useState();
+    const [aiGeneratedSummeryList, setAiGenerateSummeryList] = useState([]);
     useEffect(()=>{
         summery&&setResumeInfo({
             ...resumeInfo,
@@ -36,6 +36,8 @@ function Summery({enabledNext}) {
     
             if (Array.isArray(parsedResponse)) {
                 setAiGenerateSummeryList(parsedResponse);
+            } else if (parsedResponse?.ExperienceSummaries) {
+                setAiGenerateSummeryList(parsedResponse.ExperienceSummaries);
             } else if (parsedResponse?.summaries) {  // If response is an object with "summaries" key
                 setAiGenerateSummeryList(parsedResponse.summaries);
             } else {
