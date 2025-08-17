@@ -61,7 +61,7 @@ function Home() {
                 </a>         
             </div>
         </div> 
-    </div>
+    </div>  
 </section>
 <section className="py-8 bg-white z-50 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12">
 <h2 className="font-bold text-3xl">How it Works?</h2>
